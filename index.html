@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trinity Nexus | Synthetic Convergence</title>
+  <meta name="author" content="Sekhar">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Syncopate:wght@400;700&family=Teko:wght@300..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030303;
+      --tri-c: #00ffff;
+      --tri-m: #ff00ff;
+      --tri-y: #ffff00;
+      --text: #e0e0e0;
+      --surface: rgba(10, 10, 10, 0.9);
+      --border: #222;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Fira Code', monospace;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.01) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.01) 1px, transparent 1px);
+      background-size: 60px 60px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .prism-aura {
+      position: fixed; inset: 0;
+      background: 
+        radial-gradient(circle at 0% 0%, rgba(0,255,255,0.05) 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(255,0,255,0.05) 0%, transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(255,255,0,0.03) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 0 40px;
+      position: relative;
+    }
+
+    header {
+      margin-bottom: 100px;
+      text-align: center;
+      position: relative;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px; height: 300px;
+      background: conic-gradient(from 0deg, var(--tri-c), var(--tri-m), var(--tri-y), var(--tri-c));
+      filter: blur(100px);
+      opacity: 0.1;
+      z-index: -1;
+    }
+
+    h1 {
+      font-family: 'Syncopate', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 15px;
+      color: #fff;
+      transition: 0.3s;
+    }
+    h1:hover {
+      text-shadow: 
+        5px 0 var(--tri-c),
+        -5px 0 var(--tri-m),
+        0 5px var(--tri-y);
+      letter-spacing: 20px;
+    }
+
+    .tri-label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      color: var(--tri-c);
+      margin-top: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 50px;
+      position: relative;
+      backdrop-filter: blur(20px);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: -1px;
+      width: 40px; height: 40px;
+      border-top: 2px solid var(--tri-m);
+      border-left: 2px solid var(--tri-c);
+    }
+
+    h2 {
+      font-family: 'Teko', sans-serif;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    h2 span { color: var(--tri-y); }
+
+    .convergence-meter {
+      margin-top: 20px;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 2px;
+      background: #1a1a1a;
+      appearance: none;
+      outline: none;
+      margin-bottom: 30px;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      appearance: none;
+      width: 10px; height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 15px #fff;
+    }
+
+    .prism-track {
+      height: 6px;
+      background: #000;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    #progressBar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--tri-c), var(--tri-m), var(--tri-y));
+      transition: 1s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    input[type=text], textarea {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 18px;
+      font-family: inherit;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--tri-c);
+      background: rgba(0,255,255,0.03);
+    }
+
+    button[type=submit] {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 18px;
+      font-family: 'Syncopate', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    #taskList {
+      list-style: none;
+      margin-top: 30px;
+    }
+
+    #taskList li {
+      padding: 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    .rm-btn {
+      color: var(--tri-m);
+      cursor: pointer;
+    }
+
+    #themeToggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #666;
+      font-size: 0.6rem;
+      padding: 8px 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="prism-aura"></div>
+  
+  <main class="wrap">
+    <header>
+      <h1>TECH TRINITY</h1>
+      <div class="tri-label">Synthetic // Convergence // <span style="color: #fff; font-weight: 800;">CMY ARCHITECT: SEKHAR</span></div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Prism <span>Saturation</span></h2>
+        <div class="convergence-meter">
+          <input id="progressInput" type="range" min="0" max="100" value="35" />
+          <div class="prism-track"><div id="progressBar" style="width: 35%;"></div></div>
+          <p style="margin-top: 25px; font-size: 0.7rem; letter-spacing: 4px; color: var(--tri-c);">CONVERGENCE_RATIO: <span id="progressLabel">35</span>%</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Synthetic Directives</h2>
+        <form id="taskForm">
+          <input id="taskInput" type="text" placeholder="Designate spectral hook..." required />
+          <button type="submit">Establish Bridge</button>
+        </form>
+        <ul id="taskList"></ul>
+      </section>
+
+      <section class="card" style="grid-column: span 2;">
+        <h2>Entropy Buffer / Intercept Data</h2>
+        <textarea id="notes" rows="6" placeholder="Documenting logistical anomalies and prism-sector deviations..."></textarea>
+      </section>
+    </div>
+
+    <div style="text-align: center; margin-top: 80px;">
+      <button id="themeToggle">Recalibrate Prism</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

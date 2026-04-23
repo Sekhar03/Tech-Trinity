@@ -1,0 +1,35 @@
+{
+  "name": "career-compass",
+  "version": "1.0.0",
+  "description": "A comprehensive career guidance platform for students",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["career", "guidance", "education", "students", "compass"],
+  "author": "Tech Trinity Team",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.3.1",
+    "ejs": "^3.1.9",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-session": "^1.17.3",
+    "helmet": "^7.1.0",
+    "md5": "^2.3.0",
+    "mongoose": "^7.5.2",
+    "passport": "^0.6.0",
+    "passport-local-mongoose": "^7.1.2",
+    "socket.io": "^4.7.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
